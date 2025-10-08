@@ -17,9 +17,14 @@ spec:
       containers:
       - name: synergychat-api
         image: "bootdotdev/synergychat-api:latest"
-        env:
-          - name: API_PORT
-            valueFrom:
-              configMapKeyRef:
-                name: synergychat-api-configmap
-                key: API_PORT
+        volumeMounts:
+        - mountPath: /persist
+          name: synergychat-api-pvc
+        envFrom:
+          - configMapRef:
+              name: synergychat-api-configmap
+      volumes:
+        - name: synergychat-api-pvc
+          persistentVolumeClaim:
+            claimName: synergychat-api-pvc
+
